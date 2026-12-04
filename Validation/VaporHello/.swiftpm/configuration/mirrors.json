@@ -1,0 +1,17 @@
+{
+  "object" : [
+    {
+      "mirror" : "https://github.com/hiimtmac/swift-http-api-proposal.git",
+      "original" : "https://github.com/apple/swift-http-api-proposal.git"
+    },
+    {
+      "mirror" : "https://github.com/hiimtmac/swift-http-server.git",
+      "original" : "https://github.com/swift-server/swift-http-server.git"
+    },
+    {
+      "mirror" : "https://github.com/hiimtmac/vapor.git",
+      "original" : "https://github.com/vapor/vapor.git"
+    }
+  ],
+  "version" : 1
+}
