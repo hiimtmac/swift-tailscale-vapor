@@ -1,0 +1,12 @@
+{
+  "description": "Objects the core's TSan runner verifies for this package, beyond the checks shared by every adapter: [module, object file, instrumented]. \"package\" applies to this package's own suite; \"validation\" maps each of its validation or benchmark packages to its checks.",
+  "package": [
+    ["TailscaleTestSupport", "ManagedCertificateTestSupport.swift.o", true],
+    ["TailscaleTestSupport", "CertificateClock.swift.o", true],
+    ["TailscaleTestSupport", "FixtureAuthority.swift.o", true],
+    ["TailscaleVapor", "TailnetServer.swift.o", true],
+    ["TailscaleVapor", "Application+Tailnet.swift.o", true],
+    ["TailscaleVaporTests", "ManagedVaporAdapterProbe.swift.o", true],
+    ["TailscaleVaporTests", "ManagedCertificateAdapterTests.swift.o", true]
+  ]
+}
