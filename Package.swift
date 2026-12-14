@@ -101,6 +101,7 @@ let package = Package(
 				.product(name: "TailscaleProxy", package: "swift-tailscale"),
 				.product(name: "_TailscaleTestSupport", package: "swift-tailscale"),
 				.product(name: "VaporTesting", package: "vapor"),
+				.product(name: "Vapor", package: "vapor"),
 			],
 			resources: [
 				.copy("Fixtures/www/index.html"),

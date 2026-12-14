@@ -4,10 +4,11 @@
 import NIOCore
 
 /// Swift HTTP Server closes a finished connection in the same event-loop turn
-/// as its last write. An OS socket would still deliver those bytes from its
-/// kernel send buffer, but the bridge's queued writes have no such buffer and a
-/// full close drops them. This handler, installed below every protocol handler,
-/// holds a full close until queued bytes have entered TCP. `timeout` bounds the
+/// as its last write. Like a socket close, the bridge's full close still sends
+/// writes already flushed to it, but the rest of a large write that
+/// ``WriteSlicer`` holds above the bridge would fail, because the bridge has
+/// never seen it. This handler, installed below every protocol handler, holds a
+/// full close until queued bytes have entered TCP. `timeout` bounds the
 /// wait so a peer that stops reading cannot retain the connection.
 final class CloseDrain: ChannelOutboundHandler {
 	typealias OutboundIn = ByteBuffer

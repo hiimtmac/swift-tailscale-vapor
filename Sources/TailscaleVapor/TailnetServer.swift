@@ -259,13 +259,12 @@ public final class TailnetServer: Server {
 	{
 		let closeDrainTimeout = closeDrainTimeout
 		// A slice always fits below the bridge's byte limit while the channel is
-		// writable, because the high watermark leaves one slice of room.
+		// writable: the channel is writable only below the high watermark, which
+		// leaves at least one slice of room (`high - 1 + slice <= limit`), even
+		// for the smallest limits, where the high watermark is one byte.
 		let limit = bridge.limits.pendingWriteBytes
 		let sliceBytes = max(1, min(16_384, limit / 4))
-		let watermark = ChannelOptions.Types.WriteBufferWaterMark(
-			low: (limit - sliceBytes) / 2,
-			high: limit - sliceBytes
-		)
+		let watermark = TCPChannelBridge.Limits.writeBufferWaterMark(high: limit - sliceBytes)
 		try await bridge.withChannel(
 			stream: stream,
 			on: eventLoopGroup.next(),

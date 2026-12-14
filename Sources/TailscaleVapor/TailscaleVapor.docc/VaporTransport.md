@@ -18,7 +18,7 @@ These choices are local to `TailscaleVapor`; the Hummingbird and gRPC adapters d
 
 ## Write slicing
 
-Swift HTTP Server writes a buffered body as one buffer. `WriteSlicer` forwards it in slices of `min(16 KiB, limit / 4)` while the channel is writable and holds the rest. Slices share the framework's storage, so nothing is copied. The channel's high watermark is set one slice below the bridge's byte limit, so a slice always fits while the channel is writable, and draining stops only when the channel becomes unwritable, so streamed bodies keep their backpressure.
+Swift HTTP Server writes a buffered body as one buffer. `WriteSlicer` forwards it in slices of `min(16 KiB, limit / 4)` while the channel is writable and holds the rest. Slices share the framework's storage, so the slicer copies nothing; the bridge compacts a slice whose backing storage is more than twice its bytes, as it does for every write, so a small slice cannot retain a large body. The channel's high watermark is set one slice below the bridge's byte limit, so a slice always fits while the channel is writable, and draining stops only when the channel becomes unwritable, so streamed bodies keep their backpressure.
 
 The memory held is what the framework already allocated: the transport limit does not bound a body the application built in advance.
 
