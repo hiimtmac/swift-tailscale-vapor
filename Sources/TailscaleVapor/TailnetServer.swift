@@ -72,7 +72,7 @@ public final class TailnetServer: Server {
 			limits: limits,
 			eventLoopGroup: eventLoopGroup,
 			logger: logger,
-			closeDrainTimeout: .seconds(10),
+			closeDrainTimeout: TCPChannelBridge.defaultCloseDrainTimeout,
 			gracefulShutdownLimit: .seconds(30)
 		)
 	}
@@ -258,13 +258,7 @@ public final class TailnetServer: Server {
 		Handler.ResponseSender == NIOHTTPServer.ResponseSender
 	{
 		let closeDrainTimeout = closeDrainTimeout
-		// A slice always fits below the bridge's byte limit while the channel is
-		// writable: the channel is writable only below the high watermark, which
-		// leaves at least one slice of room (`high - 1 + slice <= limit`), even
-		// for the smallest limits, where the high watermark is one byte.
-		let limit = bridge.limits.pendingWriteBytes
-		let sliceBytes = max(1, min(16_384, limit / 4))
-		let watermark = TCPChannelBridge.Limits.writeBufferWaterMark(high: limit - sliceBytes)
+		let bridge = bridge
 		try await bridge.withChannel(
 			stream: stream,
 			on: eventLoopGroup.next(),
@@ -277,9 +271,9 @@ public final class TailnetServer: Server {
 					// close_notify closes the connection; with half-closure enabled, HTTP/2
 					// would wait instead of answering a client's close.
 					try channel.syncOptions?.setOption(ChannelOptions.allowRemoteHalfClosure, value: false)
-					try channel.syncOptions?.setOption(ChannelOptions.writeBufferWaterMark, value: watermark)
-					try channel.pipeline.syncOperations.addHandler(WriteSlicer(sliceBytes: sliceBytes))
-					try channel.pipeline.syncOperations.addHandler(CloseDrain(timeout: closeDrainTimeout))
+					// Swift HTTP Server writes a buffered body as one buffer and closes in
+					// the same turn as its last write, as it may on an OS socket.
+					try bridge.addWriteSlicing(to: channel, closeDrainTimeout: closeDrainTimeout)
 					return channel
 				}
 			},

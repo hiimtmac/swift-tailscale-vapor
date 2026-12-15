@@ -52,7 +52,7 @@ let package = Package(
 		.package(url: "https://github.com/apple/swift-http-types.git", from: "1.8.0", traits: []),
 		.package(url: "https://github.com/apple/swift-log.git", from: "1.14.0"),
 		.package(url: "https://github.com/apple/swift-nio.git", from: "2.106.0"),
-		.package(url: "https://github.com/apple/swift-nio-extras.git", from: "1.35.2"),
+		.package(url: "https://github.com/apple/swift-nio-extras.git", from: "1.35.5"),
 		.package(url: "https://github.com/apple/swift-nio-http2.git", from: "1.46.0"),
 		.package(url: "https://github.com/apple/swift-nio-ssl.git", from: "2.37.6"),
 		.package(url: "https://github.com/swift-server/swift-service-lifecycle.git", from: "2.13.0"),
