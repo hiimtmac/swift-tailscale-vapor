@@ -48,7 +48,7 @@ let package = Package(
 		.package(url: "https://github.com/apple/swift-docc-plugin.git", from: "1.4.3"),
 		.package(url: "https://github.com/vapor/routing-kit.git", exact: "5.0.0-beta.3"),
 		.package(url: "https://github.com/hiimtmac/swift-http-api-proposal.git", revision: "29ae69c9a68eff7fb739777988ea626def25583f"),
-		.package(url: "https://github.com/hiimtmac/swift-http-server.git", revision: "30ec52ba4bba98200f91ffc6c2ccd6d1c21055b9", traits: []),
+		.package(url: "https://github.com/hiimtmac/swift-http-server.git", revision: "b7247c0e0ab160d9e36e8ad992d7c67d571fe4e2", traits: []),
 		.package(url: "https://github.com/apple/swift-http-types.git", from: "1.8.0", traits: []),
 		.package(url: "https://github.com/apple/swift-log.git", from: "1.14.0"),
 		.package(url: "https://github.com/apple/swift-nio.git", from: "2.106.0"),
@@ -56,7 +56,7 @@ let package = Package(
 		.package(url: "https://github.com/apple/swift-nio-http2.git", from: "1.46.0"),
 		.package(url: "https://github.com/apple/swift-nio-ssl.git", from: "2.37.6"),
 		.package(url: "https://github.com/swift-server/swift-service-lifecycle.git", from: "2.13.0"),
-		.package(url: "https://github.com/hiimtmac/vapor.git", revision: "d18c41f08ca0b902b21858315f6e0ae0710255c2", traits: []),
+		.package(url: "https://github.com/hiimtmac/vapor.git", revision: "de53fdb56fea461467e78601bf9ec08fed6b4415", traits: []),
 	],
 	targets: [
 		.target(

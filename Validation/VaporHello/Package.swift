@@ -22,12 +22,12 @@ let package = Package(
 		// redirects the official URLs their manifests use.
 		.package(
 			url: "https://github.com/hiimtmac/vapor.git",
-			revision: "d18c41f08ca0b902b21858315f6e0ae0710255c2",
+			revision: "de53fdb56fea461467e78601bf9ec08fed6b4415",
 			traits: []
 		),
 		.package(
 			url: "https://github.com/hiimtmac/swift-http-server.git",
-			revision: "30ec52ba4bba98200f91ffc6c2ccd6d1c21055b9",
+			revision: "b7247c0e0ab160d9e36e8ad992d7c67d571fe4e2",
 			traits: []
 		),
 		.package(

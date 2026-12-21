@@ -14,17 +14,17 @@ No released Vapor 5, Swift HTTP Server or HTTP API proposal version resolves in 
 
 | Fork | Base | Revision | Change |
 | --- | --- | --- | --- |
-| `hiimtmac/swift-http-api-proposal` | `16006df`, after 0.3.0; branch `loosen-deps` | `29ae69c9a68eff7fb739777988ea626def25583f` | Allows swift-collections and swift-async-algorithms patch releases within 1.7.x and 1.1.x, and async-http-client `1.35.0..<1.38.0` |
-| `hiimtmac/swift-http-server` | `05e8e27` (0.6.0); branch `http-integration` | `30ec52ba4bba98200f91ffc6c2ccd6d1c21055b9` | `serve(acceptedChannel:handler:)`; closes an HTTP/1.0 connection without keep-alive after its response (upstream closes after `Connection: close`); delivers HTTP/2 responses larger than the flow-control window; creates the listening-address promise only when needed, so a server stopped before any connection does not trap; requires TLS 1.2 or later; marks `Reader.State` `@usableFromInline` so release Vapor builds link on macOS under Swift Build |
-| `hiimtmac/vapor` | `098aabf`, after 5.0.0-beta.6; branch `server-factory` | `d18c41f08ca0b902b21858315f6e0ae0710255c2` | `Application.ServerOption.factory` and public `ServerContext.makeHTTPServerHandler()`; relaxed swift-syntax, swift-collections and swift-distributed-tracing requirements |
+| `hiimtmac/swift-http-api-proposal` | `16006df` (0.3.1); branch `loosen-deps` | `29ae69c9a68eff7fb739777988ea626def25583f` | Allows swift-collections and swift-async-algorithms patch releases within 1.7.x and 1.1.x, and async-http-client `1.35.0..<1.38.0` |
+| `hiimtmac/swift-http-server` | `bf598ec`, after 0.6.0 and before its move to swift-nio-http3 0.6, which Vapor 5.0.0-beta.7 does not accept yet; branch `http-integration` | `b7247c0e0ab160d9e36e8ad992d7c67d571fe4e2` | `serve(acceptedChannel:handler:)`; closes an HTTP/1.0 connection without keep-alive after its response (upstream closes after `Connection: close`); delivers HTTP/2 responses larger than the flow-control window; creates the listening-address promise only when needed, so a server stopped before any connection does not trap; requires TLS 1.2 or later; marks `Reader.State` `@usableFromInline` so release Vapor builds link on macOS under Swift Build |
+| `hiimtmac/vapor` | `7bb6ad2` (5.0.0-beta.7); branch `server-factory` | `de53fdb56fea461467e78601bf9ec08fed6b4415` | `Application.ServerOption.factory` and public `ServerContext.makeHTTPServerHandler()`; relaxed swift-syntax, swift-collections and swift-distributed-tracing requirements |
 
 Pin all three forks by exact revision in your `Package.swift`:
 
 ```swift
 .package(url: "https://github.com/hiimtmac/vapor.git",
-         revision: "d18c41f08ca0b902b21858315f6e0ae0710255c2"),
+         revision: "de53fdb56fea461467e78601bf9ec08fed6b4415"),
 .package(url: "https://github.com/hiimtmac/swift-http-server.git",
-         revision: "30ec52ba4bba98200f91ffc6c2ccd6d1c21055b9"),
+         revision: "b7247c0e0ab160d9e36e8ad992d7c67d571fe4e2"),
 .package(url: "https://github.com/hiimtmac/swift-http-api-proposal.git",
          revision: "29ae69c9a68eff7fb739777988ea626def25583f"),
 ```
