@@ -8,6 +8,7 @@ import ServiceLifecycle
 import ServiceLifecycleTestKit
 @_spi(TestSupport) import Tailscale
 @_spi(TestSupport) import TailscaleTestSupport
+import TailscaleHTTPS
 import TailscaleVapor
 import Testing
 import Vapor
@@ -51,6 +52,56 @@ struct VaporShutdownTests {
 			}
 			// Every connection has been joined; the endpoint is free again.
 			try await node.withTCPListener(at: endpoint) { _ in }
+		}
+	}
+
+	@Test("Stopping while the first certificate is pending returns normally", arguments: [false, true])
+	func stopBeforeCertificate(cancel: Bool) async throws(any Error) {
+		try await BridgeNodeFixture.withNode { node in
+			let endpoint = try await SocketEndpoint(address: node.ipv4Address(), port: 8095)
+			// Never run, so it never becomes ready.
+			let certificate = try ManagedCertificate(
+				node: node,
+				hostname: "node.ts.net",
+				storageDirectory: "/nonexistent"
+			)
+			let server = Application.ServerOption.tailnet(
+				node: node,
+				at: endpoint,
+				transportSecurity: .managed(certificate)
+			)
+			try await withApp(services: .init(server: server)) { app in
+				try await testGracefulShutdown { trigger in
+					try await withThrowingTaskGroup(of: Void.self) { group in
+						group.addTask { try await app.server.run() }
+						try await Task.sleep(for: .milliseconds(50))
+						if cancel { group.cancelAll() } else { trigger.triggerGracefulShutdown() }
+						try await group.waitForAll()
+					}
+				}
+				await #expect(throws: TailnetServerError.self) { try await app.server.listeningAddress }
+			}
+		}
+	}
+
+	@Test("A certificate that cannot be issued fails the server")
+	func failedCertificate() async throws(any Error) {
+		try await BridgeNodeFixture.withNode { node in
+			let endpoint = try await SocketEndpoint(address: node.ipv4Address(), port: 8094)
+			let certificate = try ManagedCertificate(
+				node: node,
+				hostname: "node.ts.net",
+				storageDirectory: "/nonexistent"
+			)
+			await #expect(throws: ManagedHTTPSError.self) { try await certificate.run() }
+			let server = Application.ServerOption.tailnet(
+				node: node,
+				at: endpoint,
+				transportSecurity: .managed(certificate)
+			)
+			try await withApp(services: .init(server: server)) { app in
+				await #expect(throws: ManagedHTTPSError.self) { try await app.server.run() }
+			}
 		}
 	}
 

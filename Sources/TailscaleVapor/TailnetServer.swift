@@ -154,7 +154,7 @@ public final class TailnetServer: Server {
 
 	private static func isCancellation(_ error: any Error) -> Bool {
 		switch error {
-		case is CancellationError, NodeError.cancelled, ChannelBridgeFailure.cancelled:
+		case is CancellationError, NodeError.cancelled, ChannelBridgeFailure.cancelled, ManagedHTTPSError.cancelled:
 			true
 		case SocketScopeError<any Error>.operation(.cancelled):
 			true
@@ -165,10 +165,26 @@ public final class TailnetServer: Server {
 		}
 	}
 
-	private func serve() async throws {
-		if case .managed(let certificate) = transportSecurity {
-			try await certificate.ready()
+	/// Waits for a managed certificate's first issuance. False when graceful
+	/// shutdown came first: there is nothing to drain yet.
+	private func certificateIsReady() async throws -> Bool {
+		guard case .managed(let certificate) = transportSecurity else { return true }
+		return try await withThrowingTaskGroup(of: Bool.self) { group in
+			defer { group.cancelAll() }
+			group.addTask {
+				try await certificate.ready()
+				return true
+			}
+			group.addTask {
+				try await gracefulShutdown()
+				return false
+			}
+			return try await group.next()!
 		}
+	}
+
+	private func serve() async throws {
+		guard try await certificateIsReady() else { return }
 		let server = try NIOHTTPServer(logger: logger, configuration: makeConfiguration())
 		let handler = context.makeHTTPServerHandler()
 		let connections = ConnectionTracker()
