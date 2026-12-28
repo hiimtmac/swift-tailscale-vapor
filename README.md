@@ -28,7 +28,7 @@ This is the shortest path, with no error handling, shutdown, peer identity or HT
 
 ## Pin a revision
 
-This package has no tagged releases, and unlike the other swift-tailscale packages it should not be followed from `main`. It depends on reviewed provider forks that your package must pin and mirror too, so the adapter and the forks have to move together. Depend on the exact commit you tested:
+This package has no tagged releases, and it should not be followed from `main`. It depends on reviewed provider forks that your package must pin and mirror too, so the adapter and the forks have to move together. Depend on the exact commit you tested:
 
 ```swift
 .package(url: "https://github.com/hiimtmac/swift-tailscale-vapor.git", revision: "<commit>"),
